@@ -1,0 +1,27 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+    "schedule": {
+      ".read": true,
+      ".write": "auth != null && root.child('admins').child(auth.uid).val() === true"
+    },
+    "scheduleBackups": {
+      ".read": "auth != null && root.child('admins').child(auth.uid).val() === true",
+      "$backup": {
+        ".write": "auth != null && root.child('admins').child(auth.uid).val() === true && !data.exists()",
+        ".validate": "newData.hasChildren(['createdAt','createdBy','label','rows'])"
+      }
+    },
+    "runtime": {
+      "$venue": {
+        ".read": "$venue === 'classroom' || $venue === 'street'",
+        ".write": "auth != null && root.child('admins').child(auth.uid).val() === true && ($venue === 'classroom' || $venue === 'street') && newData.hasChildren(['status','revision','offset']) && newData.child('revision').isNumber() && newData.child('revision').val() === (data.exists() ? data.child('revision').val() : 0) + 1 && newData.child('offset').isNumber() && newData.child('offset').val() >= -60 && newData.child('offset').val() <= 180 && (newData.child('status').val() === 'idle' || newData.child('status').val() === 'playing' || newData.child('status').val() === 'between' || newData.child('status').val() === 'paused')"
+      }
+    },
+    "admins": {
+      ".read": "auth != null && root.child('admins').child(auth.uid).val() === true",
+      ".write": false
+    }
+  }
+}
