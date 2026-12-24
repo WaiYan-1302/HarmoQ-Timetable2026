@@ -4,7 +4,7 @@
 A Japanese-first bilingual (日本語 / English) public festival timetable and **manual real-time live status board** for HarmoQ performances at Kyudai Sai 2026, **2026-10-31 and 2026-11-01 (Japan time)**. This is **not** a calendar application: there are two days and two timetable venues, 教室ライブ (classroom) and ストリートライブ / ストライ (street). Only Classroom Live has manual live status and delay adjustment; Street Live is intentionally schedule-only.
 
 ## Primary audiences
-1. Festival visitors who need to know **who is on now, who is next, when, where** in seconds on a phone.
+1. Performing band members, who mainly use a phone to find their own band's scheduled appearances across Classroom and Street Live by band or member name, including when and where each appearance is planned. Other festival visitors can use the same public timetable.
 2. Authorized volunteer staff who must control real-time stage status safely in as few taps as practical.
 3. Editors who verify published schedules and repair errors before the event.
 
