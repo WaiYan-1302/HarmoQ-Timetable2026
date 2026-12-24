@@ -2,6 +2,8 @@
 
 A deployed Japanese-first / English-secondary timetable and manually confirmed live-status site for Kyudai Sai 2026.
 
+The public timetable is mainly for performing band members to check when and where their bands are scheduled across Classroom and Street Live. Other festival visitors can use it too.
+
 - Festival dates: 2026-10-31 and 2026-11-01, Japan time.
 - Public site: <https://harmoq2026kyudaisai.web.app>
 - Beginner-friendly handover guide for the next student team: [docs/11_JUNIOR_HANDOVER.md](docs/11_JUNIOR_HANDOVER.md).
@@ -152,4 +154,3 @@ The legacy admin publish action replaces `/schedule` and does not reset runtime.
 4. Move privileged runtime/schedule actions behind trusted server-side validation.
 5. Add robust offline/stale-state reporting and an operator runbook.
 6. Add automated unit, integration, accessibility, and end-to-end tests.
-
