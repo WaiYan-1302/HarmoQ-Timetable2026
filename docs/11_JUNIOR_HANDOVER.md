@@ -56,8 +56,43 @@ Firebase Hosting は画面に必要なファイルを配信します。時計に
 | Firebase Realtime Database | 公開予定、教室ライブの進行状態、変更前の予定バックアップを共有。 |
 | Firebase Hosting と Firebase CLI | ウェブサイトの公開と設定の反映。 |
 | GitHub | [HarmoQ-Timetable2026](https://github.com/WaiYan-1302/HarmoQ-Timetable2026) でソースコードを引き継ぎます。 |
+| VS Code などのコードエディター | `.md` の説明、サイトのコード、JSON の予定データを同じフォルダー内で開いて編集するために使います。 |
+| Markdown（`.md`）と AI エージェント | 目的や仕様を文章で整理し、AI エージェントに既存ファイルを読ませて制作・改修を進めるために使います。出力は人が確認します。 |
 
-このガイドの作成には Codex も使いました。最初の予定表変換にも AI エージェントを使用しましたが、その製品名や他の実装作業での使用範囲は確認できていません。
+このガイドの作成には Codex も使いました。最初の予定表変換にも AI エージェントを使用しました。制作当時に使ったエディターや AI の製品名は記録されていないため、以下では後輩が再現できる一般的な手順を示します。
+
+### `.md` ファイルを使ってサイトを作る・直す
+
+`.md` は **Markdown（マークダウン）** という、見出し・箇条書き・リンクを簡単に書ける文章ファイルです。このプロジェクトでは、サイトの目的、画面の決まり、データの形、スタッフの操作方法などを `.md` に残しています。コードが分からなくても、まず文章で「何を作るか」「何を守るか」を読めます。AI エージェントにこれらを読ませると、既存の方針を踏まえた変更を依頼できます。
+
+`.md` を編集しただけでは公開サイトの画面は変わりません。来場者が見る画面は `index.html`、`src/` の JavaScript・CSS、`data/schedule.json` などから作られます。`docs/` と `README.md` は Firebase Hosting の公開対象から除外されています。文章と実際のコードが違う場合は、現在のコードも調べ、必要なら文章を直してください。
+
+| 読むファイル | 何が分かるか・いつ使うか |
+| --- | --- |
+| [`README.md`](../README.md) | サイト全体、PC での起動方法、公開手順。最初に読む入口です。 |
+| [`AGENTS.md`](../AGENTS.md) | AI エージェント向けの作業順と、絶対に守る条件。AI に変更を頼む前に読ませます。 |
+| [`00_PROJECT_OVERVIEW.md`](00_PROJECT_OVERVIEW.md) | 誰のためのサイトか、2 日・2 会場という基本方針。 |
+| [`01_REPO_AND_CURRENT_STATE.md`](01_REPO_AND_CURRENT_STATE.md) | フォルダーの構成、今できること、まだ足りないこと。 |
+| [`02_DESIGN_SYSTEM.md`](02_DESIGN_SYSTEM.md) | 色、文字、スマートフォン表示、読みやすさの方針。見た目を変えるときに読みます。 |
+| [`03_PUBLIC_EXPERIENCE.md`](03_PUBLIC_EXPERIENCE.md) | 来場者が見る画面と操作。検索や日付切り替えを変えるときに読みます。 |
+| [`04_ADMIN_WORKFLOW.md`](04_ADMIN_WORKFLOW.md) | スタッフのログイン、進行更新、並べ替え、確認手順。 |
+| [`05_DATA_CONTRACT.md`](05_DATA_CONTRACT.md) | `schedule.json` の項目と、予定データの守るべき形。予定を更新するときに読みます。 |
+| [`06_FIREBASE_SECURITY.md`](06_FIREBASE_SECURITY.md) | ログイン、読み書き権限、公開設定と現在の安全上の限界。 |
+| [`07_DELIVERY_AND_TESTING.md`](07_DELIVERY_AND_TESTING.md) | 動作確認の項目と、公開前に確認する条件。 |
+| [`08_VISUAL_DESIGN.md`](08_VISUAL_DESIGN.md) | 画面の細かな見た目や配置。デザインを直すときに読みます。 |
+| [`09_TECHNICAL_ARCHITECTURE.md`](09_TECHNICAL_ARCHITECTURE.md) | 画面、JSON、Firebase がどうつながるか。技術担当者向けです。 |
+| [`10_SITE_BEHAVIOR_REFERENCE.md`](10_SITE_BEHAVIOR_REFERENCE.md) | 現在の来場者画面・スタッフ画面の具体的な動き。変更前後の比較に使います。 |
+| [`11_JUNIOR_HANDOVER.md`](11_JUNIOR_HANDOVER.md) | この引き継ぎガイド。初めて担当する人の読み始めに使います。 |
+
+VS Code または別のコードエディターで作業するときは、次の順番が分かりやすいです。
+
+1. [GitHub のプロジェクト](https://github.com/WaiYan-1302/HarmoQ-Timetable2026)を PC にダウンロードまたは複製し、**プロジェクトのフォルダー全体**をエディターで開く。左側のファイル一覧から `.md` やコードを開けます。
+2. `README.md` とこのガイドを読み、やりたい変更に関係する表の `.md` を読む。AI エージェントを使う場合は `AGENTS.md` とそこに指定された資料も読ませる。
+3. AI エージェントには「どの画面・どのデータをどう変えたいか」を具体的に伝え、該当する `.md` と現在のコードを確認してから、小さく変更するよう依頼する。例：「`AGENTS.md` と関連する `docs/` を読み、来場者向けの日付ボタンの説明文を直してください。現在のコードを確認し、変更後にローカル画面を確認してください」。
+4. AI が変えたファイルをエディターの差分表示で確認する。特に日付、時刻、出演者、`LIVE` の意味、公開設定が正しいか、元資料と画面で確かめる。AI の回答だけを確認結果にしない。
+5. PC でサイトを起動して確認し、関連する `.md` も実際の動きに合わせて更新する。公開前の詳しい確認は [`07_DELIVERY_AND_TESTING.md`](07_DELIVERY_AND_TESTING.md) を使う。確認済みの変更だけを GitHub に保存し、担当者の手順に沿って公開する。
+
+スタッフのパスワードや秘密鍵は、`.md`、AI への指示、GitHub のいずれにも書かないでください。AI に表計算ファイルから JSON を作らせる場合も、出力を元の予定表と照合してから採用します。
 
 ### 後輩が最初にすること
 
@@ -145,4 +180,3 @@ python -m http.server 8080
 - 次回開催に使うには、開催日、公式 PDF、メインステージ、会場情報、表示文言、Firebase の管理者と権限を改めて確認する必要があります。
 
 詳しい現在の仕様は [プロジェクト概要](00_PROJECT_OVERVIEW.md)、[公開画面](03_PUBLIC_EXPERIENCE.md)、[技術構成](09_TECHNICAL_ARCHITECTURE.md)、[テストと公開条件](07_DELIVERY_AND_TESTING.md)にまとめています。
-
