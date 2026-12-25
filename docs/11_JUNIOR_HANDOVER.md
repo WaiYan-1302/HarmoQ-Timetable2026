@@ -48,20 +48,19 @@ Firebase Hosting は画面に必要なファイルを配信します。時計に
 
 ### この制作で確認できる道具
 
-| 道具 | 何に使ったか |
-| --- | --- |
-| 表計算ファイルと AI エージェント | 制作当初のタイムテーブルを渡し、最初の JSON を作成。元の表計算ファイルは現在のリポジトリに含まれていません。 |
-| 公式 PDF | 後から教室ライブとストリートライブの最終版を反映。現在の採用版は `src/` 内の `1031.pdf` ファイルです。 |
-| Python と `pdfplumber` | PDF の表を読み、サイト用の予定データに変換するスクリプトで使用。 |
-| HTML・CSS・JavaScript | ページの骨組み、見た目、日付切り替え、検索、表示とスタッフ操作を作成。 |
-| Firebase Authentication | スタッフのメールアドレスとパスワードによるログイン。 |
-| Firebase Realtime Database | 公開予定、教室ライブの進行状態、変更前の予定バックアップを共有。 |
-| Firebase Hosting と Firebase CLI | ウェブサイトの公開と設定の反映。 |
-| GitHub | [HarmoQ-Timetable2026](https://github.com/WaiYan-1302/HarmoQ-Timetable2026) でソースコードを引き継ぎます。 |
-| VS Code などのコードエディター | `.md` の説明、サイトのコード、JSON の予定データを同じフォルダー内で開いて編集するために使います。 |
-| Markdown（`.md`）と AI エージェント | 目的や仕様を文章で整理し、AI エージェントに既存ファイルを読ませて制作・改修を進めるために使います。出力は人が確認します。 |
+| ロゴ | 道具 | このプロジェクトでの役割 |
+| --- | --- | --- |
+| <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@master/icons/codex/codex-original.svg" alt="Codex ロゴ" width="24" height="24"> | [Codex](https://openai.com/codex/) | 文章で依頼して、ファイルの調査・編集を手伝う AI エージェント。この引き継ぎガイドの作成と更新に使いました。変更内容は人が確認します。 |
+| <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@master/icons/vscode/vscode-original.svg" alt="VS Code ロゴ" width="24" height="24"> | [VS Code](https://code.visualstudio.com/) などのコードエディター | `.md` の説明、サイトのコード、JSON の予定を同じフォルダー内で開く作業場所。後輩が使うエディターの例です。 |
+| <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@master/icons/markdown/markdown-original.svg" alt="Markdown ロゴ" width="24" height="24"> | Markdown（`.md`） | サイトの目的、画面やデータの決まり、引き継ぎ手順を文章で残す形式。下の一覧で各ファイルを説明します。 |
+| <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@master/icons/html5/html5-original.svg" alt="HTML ロゴ" width="24" height="24"> <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@master/icons/css3/css3-original.svg" alt="CSS ロゴ" width="24" height="24"> <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@master/icons/javascript/javascript-original.svg" alt="JavaScript ロゴ" width="24" height="24"> | HTML・CSS・JavaScript | HTML がページの骨組み、CSS が見た目とアニメーション、JavaScript が日付切り替え・検索・表示・スタッフ操作を担当します。 |
+| <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@master/icons/python/python-original.svg" alt="Python ロゴ" width="24" height="24"> | Python と `pdfplumber` | 最終版 PDF の表を読み取り、サイト用の JSON 予定データへ変換するスクリプトで使います。 |
+| <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@master/icons/firebase/firebase-original.svg" alt="Firebase ロゴ" width="24" height="24"> | [Firebase](https://firebase.google.com/) | Authentication はスタッフのログイン、Realtime Database は公開予定と進行状態の共有、Hosting はサイトの公開を担当します。Firebase CLI は設定の反映に使います。 |
+| <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@master/icons/github/github-original.svg" alt="GitHub ロゴ" width="24" height="24"> | [GitHub](https://github.com/WaiYan-1302/HarmoQ-Timetable2026) | コードと説明書を保存し、次の担当者へ引き継ぐ場所です。 |
 
-このガイドの作成には Codex も使いました。最初の予定表変換にも AI エージェントを使用しました。制作当時に使ったエディターや AI の製品名は記録されていないため、以下では後輩が再現できる一般的な手順を示します。
+最初の予定表は表計算ファイルを AI エージェントに渡して JSON にしました。その AI の製品名と、当時使ったエディターの製品名は記録されていません。後から届いた教室・ストリートの公式 PDF は、Python で現在の採用版に変換しました。元の表計算ファイルはこのリポジトリには含まれていません。
+
+ロゴ画像は [Devicon](https://github.com/devicons/devicon) のアイコンを説明用に表示しています。各製品のロゴや名称はそれぞれの所有者に属します。
 
 ### `.md` ファイルを使ってサイトを作る・直す
 
