@@ -2,6 +2,8 @@
 
 九大祭の後輩向けに、このサイトを作った流れと、次の担当者が確認すべきことをまとめました。**前半はプログラミング経験がなくても読める説明**、後半は改修担当者向けの技術資料です。制作時の流れは作成者からの説明と現在のリポジトリを基にしています。
 
+**翻訳について：** この文書は AI アシスタントを使って日本語に翻訳しました。分かりにくい点や意味が伝わりにくい表現があれば、下記の連絡先まで教えてください。
+
 - 公開サイト：[HarmoQ Kyudai Festival](https://harmoq2026kyudaisai.web.app/)
 - GitHub リポジトリ：[WaiYan-1302/HarmoQ-Timetable2026](https://github.com/WaiYan-1302/HarmoQ-Timetable2026)
 - 対象：九大祭 2026 の 10 月 31 日（土）と 11 月 1 日（日）。時刻はすべて日本時間です。
@@ -180,3 +182,10 @@ python -m http.server 8080
 - 次回開催に使うには、開催日、公式 PDF、メインステージ、会場情報、表示文言、Firebase の管理者と権限を改めて確認する必要があります。
 
 詳しい現在の仕様は [プロジェクト概要](00_PROJECT_OVERVIEW.md)、[公開画面](03_PUBLIC_EXPERIENCE.md)、[技術構成](09_TECHNICAL_ARCHITECTURE.md)、[テストと公開条件](07_DELIVERY_AND_TESTING.md)にまとめています。
+
+## 質問・来年の引き継ぎについて
+
+プログラミングやアニメーション制作の経験によっては、このプロジェクトの実装や更新が難しく感じられると思います。分からないことがあれば、遠慮なく連絡してください。来年の準備や制作も喜んでお手伝いします。
+
+- メール：[waiyanlynn3142@gmail.com](mailto:waiyanlynn3142@gmail.com)
+- LINE ID：`waiyanlynn`
