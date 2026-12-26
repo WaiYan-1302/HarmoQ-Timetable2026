@@ -4,9 +4,13 @@
 
 **翻訳について：** この文書は AI アシスタントを使って日本語に翻訳しました。分かりにくい点や意味が伝わりにくい表現があれば、下記の連絡先まで教えてください。
 
-- 公開サイト：[HarmoQ Kyudai Festival](https://harmoq2026kyudaisai.web.app/)
-- GitHub リポジトリ：[WaiYan-1302/HarmoQ-Timetable2026](https://github.com/WaiYan-1302/HarmoQ-Timetable2026)
+- 公開サイト：<https://harmoq2026kyudaisai.web.app/>
+- GitHub リポジトリ：<https://github.com/WaiYan-1302/HarmoQ-Timetable2026>
+- このガイドの URL：<https://github.com/WaiYan-1302/HarmoQ-Timetable2026/blob/main/docs/11_JUNIOR_HANDOVER.md>
+- ほかの説明書が入った `docs/` フォルダー：<https://github.com/WaiYan-1302/HarmoQ-Timetable2026/tree/main/docs>
 - 対象：九大祭 2026 の 10 月 31 日（土）と 11 月 1 日（日）。時刻はすべて日本時間です。
+
+PDF ではリンクをクリックできない場合があります。そのときは、上の URL をコピーしてブラウザーで開いてください。文書中の `README.md` や `docs/` 内のファイル名も、GitHub リポジトリから探せます。
 
 ## 質問・来年の引き継ぎについて
 
@@ -67,7 +71,14 @@ Firebase Hosting は画面に必要なファイルを配信します。時計に
 
 最初の予定表は表計算ファイルを AI エージェントに渡して JSON にしました。その AI の製品名と、当時使ったエディターの製品名は記録されていません。後から届いた教室・ストリートの公式 PDF は、Python で現在の採用版に変換しました。元の表計算ファイルはこのリポジトリには含まれていません。
 
-ロゴ画像は [Devicon](https://github.com/devicons/devicon) のアイコンを説明用に表示しています。各製品のロゴや名称はそれぞれの所有者に属します。
+ツールの URL（PDF からでも入力できるように記載）：
+
+- Codex：<https://openai.com/codex/>
+- VS Code：<https://code.visualstudio.com/>
+- Firebase：<https://firebase.google.com/>
+- GitHub：<https://github.com/WaiYan-1302/HarmoQ-Timetable2026>
+
+ロゴ画像は Devicon（<https://github.com/devicons/devicon>）のアイコンを説明用に表示しています。各製品のロゴや名称はそれぞれの所有者に属します。
 
 ### `.md` ファイルを使ってサイトを作る・直す
 
